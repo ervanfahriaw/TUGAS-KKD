@@ -1,0 +1,126 @@
+05:07:37.958550 IP 192.168.1.26.38568 > m03.http-alt: Flags [S], seq 569030070, win 64240, options [mss 1460,sackOK,TS val 3194795733 ecr 0,nop,wscale 7], length 0
+E..<..@.@..K............!............l.........
+.l..........
+05:07:37.958574 IP m03.http-alt > 192.168.1.26.38568: Flags [S.], seq 1505537538, ack 569030071, win 65160, options [mss 1460,sackOK,TS val 1265232898 ecr 3194795733,nop,wscale 7], length 0
+E..<..@.@..5............Y...!..................
+Ki...l......
+05:07:37.959344 IP 192.168.1.26.38568 > m03.http-alt: Flags [.], ack 1, win 502, options [nop,nop,TS val 3194795734 ecr 1265232898], length 0
+E..4..@.@..R............!...Y..............
+.l..Ki..
+05:07:37.959770 IP 192.168.1.26.38568 > m03.http-alt: Flags [P.], seq 1:212, ack 1, win 502, options [nop,nop,TS val 3194795734 ecr 1265232898], length 211: HTTP: POST /api/sensor HTTP/1.1
+E.....@.@..~............!...Y..............
+.l..Ki..POST /api/sensor HTTP/1.1
+Host: 192.168.1.28:8080
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Content-Length: 92
+Content-Type: application/json
+
+
+05:07:37.959781 IP m03.http-alt > 192.168.1.26.38568: Flags [.], ack 212, win 508, options [nop,nop,TS val 1265232900 ecr 3194795734], length 0
+E..4I.@.@.mm............Y...!..............
+Ki...l..
+05:07:37.960263 IP 192.168.1.26.38568 > m03.http-alt: Flags [P.], seq 212:304, ack 1, win 502, options [nop,nop,TS val 3194795734 ecr 1265232898], length 92: HTTP
+E.....@.@...............!...Y..............
+.l..Ki..{"data": "01pfVwv70OH7Zs5dmqlzqydCYEdBvgT8b0mGH6UkhYoObZUHt70O6ck3bCzqPVaKeaR4XuJOH1SkTrM="}
+05:07:37.960271 IP m03.http-alt > 192.168.1.26.38568: Flags [.], ack 304, win 508, options [nop,nop,TS val 1265232900 ecr 3194795734], length 0
+E..4I.@.@.ml............Y...!..............
+Ki...l..
+05:07:37.963350 IP m03.http-alt > 192.168.1.26.38568: Flags [P.], seq 1:167, ack 304, win 508, options [nop,nop,TS val 1265232903 ecr 3194795734], length 166: HTTP: HTTP/1.1 200 OK
+E...I.@.@.l.............Y...!........S.....
+Ki...l..HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.10.12
+Date: Wed, 23 Dec 2026 05:07:37 GMT
+Content-Type: application/json
+Content-Length: 15
+Connection: close
+
+
+05:07:37.963769 IP m03.http-alt > 192.168.1.26.38568: Flags [P.], seq 167:182, ack 304, win 508, options [nop,nop,TS val 1265232904 ecr 3194795734], length 15: HTTP
+E..CI.@.@.m[............Y...!..............
+Ki...l..{"pesan":"ok"}
+
+05:07:37.964096 IP 192.168.1.26.38568 > m03.http-alt: Flags [.], ack 167, win 501, options [nop,nop,TS val 3194795738 ecr 1265232903], length 0
+E..4..@.@..O............!...Y..............
+.l..Ki..
+05:07:37.964710 IP 192.168.1.26.38568 > m03.http-alt: Flags [.], ack 182, win 501, options [nop,nop,TS val 3194795739 ecr 1265232904], length 0
+E..4..@.@..N............!...Y..............
+.l..Ki..
+05:07:37.965698 IP 192.168.1.26.38568 > m03.http-alt: Flags [F.], seq 304, ack 182, win 501, options [nop,nop,TS val 3194795740 ecr 1265232904], length 0
+E..4..@.@..M............!...Y..............
+.l..Ki..
+05:07:37.965865 IP m03.http-alt > 192.168.1.26.38568: Flags [F.], seq 182, ack 305, win 508, options [nop,nop,TS val 1265232906 ecr 3194795740], length 0
+E..4I.@.@.mi............Y...!..............
+Ki.
+.l..
+05:07:37.966662 IP 192.168.1.26.38568 > m03.http-alt: Flags [.], ack 183, win 501, options [nop,nop,TS val 3194795741 ecr 1265232906], length 0
+E..4..@.@..L............!...Y..............
+.l..Ki.
+
+05:07:39.970886 IP 192.168.1.26.38574 > m03.http-alt: Flags [S], seq 2387401058, win 64240, options [mss 1460,sackOK,TS val 3194797745 ecr 0,nop,wscale 7], length 0
+E..<.n@.@.1..............L.b.........|.........
+.l..........
+05:07:39.970911 IP m03.http-alt > 192.168.1.26.38574: Flags [S.], seq 2730908541, ack 2387401059, win 65160, options [mss 1460,sackOK,TS val 1265234911 ecr 3194797745,nop,wscale 7], length 0
+E..<..@.@..5..............[}.L.c...............
+Ki...l......
+05:07:39.971674 IP 192.168.1.26.38574 > m03.http-alt: Flags [.], ack 1, win 502, options [nop,nop,TS val 3194797746 ecr 1265234911], length 0
+E..4.o@.@.1..............L.c..[~...........
+.l..Ki..
+05:07:39.972742 IP 192.168.1.26.38574 > m03.http-alt: Flags [P.], seq 1:212, ack 1, win 502, options [nop,nop,TS val 3194797747 ecr 1265234911], length 211: HTTP: POST /api/sensor HTTP/1.1
+E....p@.@.0..............L.c..[~....7......
+.l..Ki..POST /api/sensor HTTP/1.1
+Host: 192.168.1.28:8080
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Content-Length: 92
+Content-Type: application/json
+
+
+05:07:39.972742 IP 192.168.1.26.38574 > m03.http-alt: Flags [P.], seq 212:304, ack 1, win 502, options [nop,nop,TS val 3194797747 ecr 1265234911], length 92: HTTP
+E....q@.@.1p.............L.6..[~...........
+.l..Ki..{"data": "vN4VqsGQBilokMLmhwKJCSuR9a8Ta9dezCheUfAEu1na1/JnlyVmFYWhBKLbLNkVxnaJWR6LjxO18XI="}
+05:07:39.972762 IP m03.http-alt > 192.168.1.26.38574: Flags [.], ack 212, win 508, options [nop,nop,TS val 1265234913 ecr 3194797747], length 0
+E..4.<@.@.................[~.L.6...........
+Ki...l..
+05:07:39.972834 IP m03.http-alt > 192.168.1.26.38574: Flags [.], ack 304, win 508, options [nop,nop,TS val 1265234913 ecr 3194797747], length 0
+E..4.=@.@.................[~.L.............
+Ki...l..
+05:07:39.975523 IP m03.http-alt > 192.168.1.26.38574: Flags [P.], seq 1:167, ack 304, win 508, options [nop,nop,TS val 1265234915 ecr 3194797747], length 166: HTTP: HTTP/1.1 200 OK
+E....>@.@..X..............[~.L.......S.....
+Ki...l..HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.10.12
+Date: Wed, 23 Dec 2026 05:07:39 GMT
+Content-Type: application/json
+Content-Length: 15
+Connection: close
+
+
+05:07:39.975827 IP m03.http-alt > 192.168.1.26.38574: Flags [P.], seq 167:182, ack 304, win 508, options [nop,nop,TS val 1265234916 ecr 3194797747], length 15: HTTP
+E..C.?@.@.................\$.L.............
+Ki...l..{"pesan":"ok"}
+
+05:07:39.976065 IP 192.168.1.26.38574 > m03.http-alt: Flags [.], ack 167, win 501, options [nop,nop,TS val 3194797751 ecr 1265234915], length 0
+E..4.r@.@.1..............L....\$...........
+.l..Ki..
+05:07:39.976703 IP 192.168.1.26.38574 > m03.http-alt: Flags [.], ack 182, win 501, options [nop,nop,TS val 3194797751 ecr 1265234916], length 0
+E..4.s@.@.1..............L....\3...........
+.l..Ki..
+05:07:39.977755 IP 192.168.1.26.38574 > m03.http-alt: Flags [F.], seq 304, ack 182, win 501, options [nop,nop,TS val 3194797752 ecr 1265234916], length 0
+E..4.t@.@.1..............L....\3...........
+.l..Ki..
+05:07:39.977962 IP m03.http-alt > 192.168.1.26.38574: Flags [F.], seq 182, ack 305, win 508, options [nop,nop,TS val 1265234918 ecr 3194797752], length 0
+E..4.@@.@.................\3.L.............
+Ki...l..
+05:07:39.978792 IP 192.168.1.26.38574 > m03.http-alt: Flags [.], ack 183, win 501, options [nop,nop,TS val 3194797753 ecr 1265234918], length 0
+E..4.u@.@.1..............L....\4...........
+.l..Ki..
+05:07:41.982297 IP 192.168.1.26.38580 > m03.http-alt: Flags [S], seq 1914625626, win 64240, options [mss 1460,sackOK,TS val 3194799757 ecr 0,nop,wscale 7], length 0
+E..<..@.@.)e............r..Z........=..........
+.l..........
+05:07:41.982318 IP m03.http-alt > 192.168.1.26.38580: Flags [R.], seq 0, ack 1914625627, win 0, length 0
+E..(..@.@..I................r..[P...%...
+

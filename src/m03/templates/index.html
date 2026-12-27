@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring Suhu - Project 2 KKD</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f3f5f7; color: #1d2733; margin: 0; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .info { color: #566373; margin: 0 0 24px; }
+  .akhir { background: #566373; color: white; border-radius: 10px; padding: 24px; }
+  .akhir.NORMAL { background: #1b7a43; }
+  .akhir.ERROR { background: #b3261e; }
+  .akhir .angka { font-size: 56px; font-weight: 700; }
+  .baris { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0; }
+  .kotak { flex: 1 1 200px; background: white; border: 1px solid #d9dfe5; border-radius: 10px; padding: 16px; }
+  .kotak .angka { font-size: 30px; font-weight: 600; }
+  .kecil { color: #566373; font-size: 14px; }
+  code { word-break: break-all; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Monitoring Suhu</h1>
+  <p class="info">{{ nama }} ({{ nim }}) &middot; AES-<span id="kunci">-</span> GCM</p>
+
+  <div class="akhir" id="akhir">
+    <div>Suhu akhir (Tf)</div>
+    <div class="angka" id="Tf">-</div>
+    <div id="pesan">Menunggu data sensor</div>
+  </div>
+
+  <div class="baris">
+    <div class="kotak">T1 (M01)<div class="angka" id="T1">-</div><div class="kecil" id="umurT1"></div></div>
+    <div class="kotak">T2 (M02)<div class="angka" id="T2">-</div><div class="kecil" id="umurT2"></div></div>
+    <div class="kotak">Td = T1 - T2<div class="angka" id="Td">-</div><div class="kecil">Batas: 5 derajat</div></div>
+  </div>
+
+  <div class="kotak">
+    <div>Ciphertext terakhir dari M01</div><code id="cT1">-</code>
+    <div style="margin-top:12px">Ciphertext terakhir dari M02</div><code id="cT2">-</code>
+  </div>
+</main>
+<script>
+function isi(id, teks) {
+  document.getElementById(id).textContent = teks;
+}
+
+function suhu(nilai) {
+  if (nilai === null) { return "-"; }
+  return nilai.toFixed(2) + " °C";
+}
+
+async function perbarui() {
+  let data;
+  try {
+    const jawaban = await fetch("/api/status");
+    data = await jawaban.json();
+  } catch (e) {
+    document.getElementById("akhir").className = "akhir";
+    isi("pesan", "Server M03 tidak bisa dihubungi");
+    return;
+  }
+
+  isi("T1", suhu(data.T1));
+  isi("T2", suhu(data.T2));
+  isi("Td", suhu(data.Td));
+  isi("Tf", suhu(data.Tf));
+  isi("kunci", data.ukuran_kunci);
+  isi("cT1", data.ciphertext.T1);
+  isi("cT2", data.ciphertext.T2);
+
+  for (const nama of ["T1", "T2"]) {
+    if (data.umur[nama] !== null) {
+      isi("umur" + nama, "Diterima " + data.umur[nama] + " detik lalu");
+    }
+  }
+
+  document.getElementById("akhir").className = "akhir " + data.status;
+  if (data.status === "NORMAL") {
+    isi("pesan", "NORMAL: selisih suhu masih dalam batas");
+  } else if (data.status === "ERROR") {
+    isi("pesan", "ERROR: selisih suhu lebih dari 5 derajat");
+  } else {
+    isi("pesan", "Menunggu data sensor");
+  }
+}
+
+perbarui();
+setInterval(perbarui, 2000);
+</script>
+</body>
+</html>

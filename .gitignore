@@ -1,0 +1,10 @@
+# Rahasia: kunci AES dan password MQTT
+kunci.json
+
+__pycache__/
+*.pyc
+venv/
+
+# Materi dari dosen, tidak diunggah ulang
+Project-2.pdf
+1.png
