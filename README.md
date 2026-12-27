@@ -8,6 +8,8 @@ Komunikasi terenkripsi (AES-GCM) antara 3 VM: dua sensor suhu dan satu server.
 | M01 - M03 | REST-API |
 | M02 - M03 | REST-API |
 
+Mulai dari [PANDUAN.md](PANDUAN.md): cara menjalankan, praktik demo, dan presentasi.
+
 ## Urutan belajar
 
 1. [execution-plan.md](execution-plan.md): rancangan dan tahapan pengerjaan
