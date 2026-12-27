@@ -1,5 +1,10 @@
 # Tugas Project-2 Keamanan Komunikasi Data
 
+| Nama | NIM |
+|---|---|
+| Ervan Fahri Adriansyah Wahab | 101012300308 |
+| Rafhan Mazaya Fathurrahman | 101012300238 |
+
 Komunikasi terenkripsi (AES-GCM) antara 3 VM: dua sensor suhu dan satu server.
 
 | Jalur | Metode |

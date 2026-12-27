@@ -71,7 +71,7 @@ def status():
 
 @app.route("/")
 def halaman():
-    return render_template("index.html", nama=config.NAMA, nim=config.NIM)
+    return render_template("index.html", anggota=config.ANGGOTA)
 
 
 @app.route("/echo", methods=["POST"])

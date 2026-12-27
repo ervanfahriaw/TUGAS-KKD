@@ -1,6 +1,9 @@
 # Project-2 Keamanan Komunikasi Data
 
-Aervan Fahri Adriansyah Wahab, 101012300308
+| Nama | NIM |
+|---|---|
+| Ervan Fahri Adriansyah Wahab | 101012300308 |
+| Rafhan Mazaya Fathurrahman | 101012300238 |
 
 | VM | IP | Peran | Program |
 |---|---|---|---|

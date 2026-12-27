@@ -8,7 +8,7 @@
   body { font-family: system-ui, sans-serif; background: #f3f5f7; color: #1d2733; margin: 0; }
   main { max-width: 860px; margin: 0 auto; padding: 32px 20px; }
   h1 { margin: 0 0 4px; font-size: 26px; }
-  .info { color: #566373; margin: 0 0 24px; }
+  .info { color: #566373; margin: 0 0 24px; line-height: 1.5; }
   .akhir { background: #566373; color: white; border-radius: 10px; padding: 24px; }
   .akhir.NORMAL { background: #1b7a43; }
   .akhir.ERROR { background: #b3261e; }
@@ -23,7 +23,10 @@
 <body>
 <main>
   <h1>Monitoring Suhu</h1>
-  <p class="info">{{ nama }} ({{ nim }}) &middot; AES-<span id="kunci">-</span> GCM</p>
+  <p class="info">
+    {% for orang in anggota %}{{ orang.nama }} ({{ orang.nim }})<br>{% endfor %}
+    Enkripsi: AES-<span id="kunci">-</span> GCM
+  </p>
 
   <div class="akhir" id="akhir">
     <div>Suhu akhir (Tf)</div>

@@ -1,6 +1,9 @@
 # Execution Plan: Project-2 Keamanan Komunikasi Data
 
-**Nama / NIM:** Aervan Fahri Adriansyah Wahab / 101012300308 (individu)
+**Anggota:**
+- Ervan Fahri Adriansyah Wahab / 101012300308
+- Rafhan Mazaya Fathurrahman / 101012300238
+
 **Lingkungan:** 3 VM Ubuntu Server di VirtualBox (host Windows 11)
 **Sumber:** `Project-2.pdf`
 
@@ -20,10 +23,14 @@
 | 4 | Instalasi software di VM | AGENT (selesai) | 26 Des |
 | 5 | Modul enkripsi | AGENT (selesai) | 26 Des |
 | 6 | Program M03, M02, M01 | AGENT (selesai) | 28 Des |
-| 7 | Uji fungsi dan bukti ciphertext | AGENT (selesai), sisa screenshot ANDA | 29 Des |
+| 7 | Uji fungsi dan bukti ciphertext | AGENT (selesai), sisa screenshot di Fase 11 | 29 Des |
 | 8 | Evaluasi performa | AGENT (selesai) | 30 Des |
-| 9 | Memahami kode dan persiapan tanya jawab | ANDA | 2 Jan |
-| 10 | Presentasi, video, pengumpulan | ANDA + AGENT | 4 Jan |
+| 9 | Memahami kode dan persiapan tanya jawab (berjalan paralel) | ANDA | 4 Jan |
+| 10 | Identitas kelompok | AGENT (selesai) | 28 Des |
+| 11 | Gambar dan bukti dari layar | AGENT mengendalikan PC | 28 Des |
+| 12 | Presentasi PPT dan dokumen Word + PDF | AGENT | 30 Des |
+| 13 | Video demo dan subtitle | AGENT mengendalikan PC | 2 Jan |
+| 14 | Unggah dan pengumpulan | ANDA + AGENT | 4 Jan |
 
 Target di atas menyisakan 2 hari cadangan sebelum 6 Januari.
 
@@ -362,7 +369,7 @@ Jelaskan saat presentasi bahwa mode kedua hanya untuk mempermudah pengamatan.
 
 **Kriteria selesai**
 - [x] 10 uji lulus dan hasilnya tersimpan di `hasil/uji-fungsi.md`
-- [ ] Ada 3 screenshot ciphertext, satu untuk tiap jalur
+- [ ] Ada 3 screenshot ciphertext, satu untuk tiap jalur (diambil di Fase 11)
 
 ---
 
@@ -445,43 +452,211 @@ Presentasi dan demo bernilai **50**, tanya jawab **20**. Total 70 dari 100 berga
 
 ---
 
-## Fase 10: Presentasi, video, dan pengumpulan
+## Fase 10: Identitas kelompok [AGENT]
 
-### 10.1 Isi presentasi (PDF)
+Dikerjakan paling dulu, karena nama tampil di dashboard yang nanti difoto dan direkam.
 
-1. Judul, **nama, dan NIM**
-2. Tujuan dan arsitektur sistem
-3. Penjelasan M01, M02, M03
-4. Cara kerja AES-GCM dan format paket
-5. Bukti ciphertext (screenshot tcpdump)
-6. Hasil uji fungsi dan dashboard
-7. **Hasil computational delay** (tabel dan grafik)
-8. **Hasil transmission delay** (tabel dan grafik)
-9. Analisis dan kesimpulan
-10. **Link video YouTube**
+**Anggota (dipakai di semua aset):**
 
-### 10.2 Alur video [ANDA]
+| Nama | NIM |
+|---|---|
+| Ervan Fahri Adriansyah Wahab | 101012300308 |
+| Rafhan Mazaya Fathurrahman | 101012300238 |
 
-1. Perkenalan: nama, NIM, topologi
-2. Tampilkan 3 VM berjalan dan IP masing-masing
-3. Jalankan `server.py`, `sensor2.py`, `sensor1.py`, lalu buka dashboard
-4. Kirim keempat perintah dari M01 dan tunjukkan perubahan k
-5. Tunjukkan status NORMAL dan ERROR
-6. Tunjukkan ciphertext dengan tcpdump
-7. Tampilkan hasil evaluasi performa
+Ejaan sudah dikonfirmasi. Sebelumnya agent salah menulis "Aervan" di beberapa file.
 
-Unggah sebagai **Public** atau **Unlisted**, lalu uji link di jendela incognito. Pastikan password dan isi `kunci.json` tidak terlihat di video.
+Langkah:
 
-### 10.3 Paket pengumpulan
-
-```
-101012300308_AervanFahri_Project2.zip
-├── source-code/      # isi src/ + README.md (tanpa kunci.json dan venv)
-└── presentasi.pdf    # memuat link YouTube
-```
+1. Ubah `config.py` agar memuat daftar kedua anggota, lalu tampilkan keduanya di dashboard.
+2. Ubah identitas di `src/README.md` dan `README.md`.
+3. Biarkan topic MQTT `kkd/101012300308/...` apa adanya. Itu alamat topic, dan capture yang sudah tersimpan memakainya.
+4. Tambahkan ke `.gitignore`: file referensi `FTE-CD-1`, folder `demo-recorder/`, dan rekaman mentah. Repo bersifat public, jadi file ini tidak boleh ikut terunggah.
+5. Deploy ke 3 VM, jalankan ulang uji otomatis, lalu push ke GitHub.
 
 **Kriteria selesai**
-- [ ] PDF memuat nama, NIM, hasil performa, dan link YouTube yang bisa dibuka
+- [x] Pencarian kata "Aervan" di folder proyek dan di 3 VM tidak menemukan apa pun (selain catatan di fase ini)
+- [x] Dashboard menampilkan kedua nama dan NIM
+- [x] 21 uji otomatis tetap lulus
+- [x] Perubahan sudah ada di GitHub
+
+---
+
+## Fase 11: Gambar dan bukti dari layar [AGENT mengendalikan PC]
+
+Agent membuka jendela, mengetik perintah, dan mengambil screenshot langsung dari layar. Semua yang terlihat adalah eksekusi asli.
+
+### 11.1 Persiapan [ANDA]
+
+- Nyalakan 3 VM.
+- Tutup jendela pribadi (chat, email) dan aktifkan **Do Not Disturb**.
+- Jangan sentuh mouse dan keyboard selama agent bekerja.
+- **Berhenti darurat:** `Ctrl+Alt+Q`, atau geser mouse ke pojok kiri atas.
+
+### 11.2 Menyiapkan alat [AGENT]
+
+Salin alat dari `C:\Users\vanne\Documents\TUBES CC\demo-recorder` ke `demo-recorder/` di folder ini. Folder aslinya tidak diubah.
+
+| File | Dipakai untuk | Perubahan |
+|---|---|---|
+| `gerak.py`, `sampel/mouse.json` | Gerakan mouse dari sampel Anda | Tidak ada |
+| `ketik.py`, `sampel/ketik.json` | Ritme ketikan dari sampel Anda | Tidak ada |
+| `kendali.py` | Mouse, keyboard, jendela, tombol darurat | Tidak ada |
+| `caption.py` | Subtitle lewat ffmpeg | Tidak ada, kecuali ada masalah tampilan |
+| `peraga.py`, `rekam.py`, `terminal.ps1` | Terminal dan browser | Disesuaikan untuk 4 terminal SSH |
+| `adegan.py` | Urutan demo | Ditulis baru untuk proyek ini |
+
+Profil Chrome lama tidak ikut disalin. Password VM dimasukkan saat program berjalan dan tidak ditulis di file. Terminal Linux juga tidak menampilkan password yang diketik.
+
+### 11.3 Daftar gambar
+
+Disimpan di `hasil/bukti/`, resolusi 1920x1080 atau dipotong ke jendela terkait.
+
+| No | File | Isi |
+|---|---|---|
+| 1 | `01_vm.png` | VirtualBox dengan 3 VM berjalan |
+| 2 | `02_ip.png` | Hostname dan IP ketiga VM |
+| 3 | `03_program.png` | 4 terminal: server, sensor 2, sensor 1, kontrol |
+| 4 | `04_dashboard_normal.png` | Status NORMAL |
+| 5 | `05_dashboard_error.png` | Status ERROR |
+| 6 | `06_perintah.png` | INC01, INC02, DEC01, DEC02, dan ABC beserta balasannya |
+| 7 | `07_cipher_m01_m02.png` | tcpdump MQTT |
+| 8 | `08_cipher_m01_m03.png` | tcpdump REST dari M01 |
+| 9 | `09_cipher_m02_m03.png` | tcpdump REST dari M02 |
+| 10 | `10_aes256.png` | Dashboard dengan AES-256 |
+| 11 | `11_uji.png` | Hasil 21 uji otomatis |
+
+**Kriteria selesai**
+- [ ] 11 gambar tersimpan, terbaca jelas, dan sudah diperiksa satu per satu oleh agent
+- [ ] Tidak ada password, isi `kunci.json`, notifikasi, atau jendela pribadi di gambar
+- [ ] Semua VM kembali ke AES-128
+
+---
+
+## Fase 12: Presentasi PPT dan dokumen Word [AGENT]
+
+Dibuat dalam dua bentuk dengan isi, angka, dan gambar yang sama:
+
+| File di `presentasi/` | Fungsi |
+|---|---|
+| `presentasi.pptx` | Slide untuk presentasi di kelas |
+| `laporan.docx` | Dokumen lengkap, bisa diedit |
+| `laporan.pdf` | Hasil ekspor Word, untuk dikumpulkan |
+
+### 12.1 Gaya
+
+Berlaku untuk keduanya: Times New Roman, **semua teks hitam** di atas putih, penekanan dengan huruf tebal, dan bahasa formal tetapi tidak kaku. Warna hanya ada di screenshot, logo, dan garis grafik.
+
+- **PPT:** 16:9, satu slide satu gagasan, teks pendek, penjelasan di catatan pembicara.
+- **Word:** A4, mengikuti `FTE-CD-1`: sampul dengan logo dan nama anggota, Heading 1 14 pt tebal, Heading 2 12 pt tebal, isi 12 pt rata kiri-kanan, daftar isi, nomor halaman, serta tabel dan gambar bernomor.
+
+### 12.2 Isi PPT
+
+| No | Slide | Isi utama | Bukti |
+|---|---|---|---|
+| 1 | Sampul | Judul, 2 anggota, prodi, tahun | Logo |
+| 2 | Latar belakang dan tujuan | Mengapa data sensor perlu dienkripsi | - |
+| 3 | Arsitektur sistem | 3 VM, IP, dan metode tiap jalur | Diagram |
+| 4 | Tugas tiap VM | Rumus T1, T2, Td, Tf | Tabel |
+| 5 | Perintah kontrol | Arti k, ADC, INC, DEC | Gambar 6 |
+| 6 | Cara kerja AES-GCM | Nonce, tag, ciphertext, kunci | Diagram alur |
+| 7 | Potongan kode enkripsi | Fungsi `enkripsi` dan `dekripsi` | Kode |
+| 8 | Sistem berjalan | VM dan 4 terminal | Gambar 1, 3 |
+| 9 | Dashboard | NORMAL dan ERROR | Gambar 4, 5 |
+| 10 | Bukti ciphertext | 3 jalur | Gambar 7, 8, 9 |
+| 11 | Hasil uji fungsi | 21 uji dan uji sistem | Gambar 11 |
+| 12 | Metode pengukuran | RTT/2, jumlah ulangan, alasan memakai median | - |
+| 13 | Computational delay | Tabel dan grafik | Grafik 1, 2 |
+| 14 | Transmission delay | Tabel dan grafik | Grafik 3, 4, 5 |
+| 15 | Analisis | Mengapa hasilnya demikian | - |
+| 16 | Kesimpulan dan keterbatasan | Temuan utama dan kelemahan sistem | - |
+| 17 | Video demo | Link YouTube, diisi di Fase 14 | - |
+
+### 12.3 Isi dokumen Word
+
+1. Pendahuluan: latar belakang, tujuan, batasan
+2. Perancangan: arsitektur, tugas tiap VM, format paket, AES-GCM
+3. Implementasi: lingkungan, program tiap VM, potongan kode inti
+4. Pengujian: uji fungsi, demo perintah, bukti ciphertext
+5. Evaluasi performa: metode, computational delay, transmission delay, analisis
+6. Kesimpulan dan keterbatasan
+7. Link video YouTube dan daftar pustaka
+
+### 12.4 Aturan isi
+
+Semua angka diambil dari `hasil/`, tidak ditulis dari ingatan. Setiap slide memiliki catatan pembicara 2 sampai 4 kalimat yang bisa langsung diucapkan.
+
+**Kriteria selesai**
+- [ ] Setiap slide dan halaman sudah dilihat agent sebagai gambar: tidak ada teks terpotong atau bertumpuk
+- [ ] Tidak ada teks berwarna selain hitam
+- [ ] Kedua nama dan NIM benar
+- [ ] Angka di slide dan dokumen sama dengan file CSV
+- [ ] [ANDA] Isi sudah dibaca dan disetujui
+
+---
+
+## Fase 13: Video demo [AGENT mengendalikan PC]
+
+Hasil: `video/demo-final.mp4`, 1920x1080, 30 fps, target 6 sampai 8 menit, dengan subtitle dan tanpa suara.
+
+Aturan persiapan sama dengan Fase 11.1. Siapkan waktu untuk 2 sampai 3 kali pengambilan.
+
+### 13.1 Tampilan
+
+- Area kerja di atas, pita subtitle 140 piksel di bawah, sama seperti video TUBES CC.
+- 4 terminal ditata 2x2 dan diberi judul M03, M02, M01 Sensor, M01 Kontrol.
+- Dashboard dibuka di Chrome dengan profil khusus demo.
+
+### 13.2 Adegan dan contoh subtitle
+
+| No | Adegan | Yang dilakukan di layar | Contoh subtitle |
+|---|---|---|---|
+| 1 | Pembuka | Slide sampul | "Pada video ini, kami menunjukkan komunikasi terenkripsi antara tiga virtual machine." |
+| 2 | Lingkungan | VirtualBox dan IP tiap VM | "Sistem terdiri dari dua sensor suhu dan satu server." |
+| 3 | Menjalankan sistem | Jalankan server, sensor 2, dan sensor 1 | "Server dijalankan lebih dulu agar siap menerima data." |
+| 4 | Dashboard | Tampilkan data berubah | "Status ERROR muncul karena selisih kedua suhu lebih dari 5 derajat." |
+| 5 | Perintah | `--adc 70`, lalu INC01, DEC01, INC02, DEC02, ABC | "Nilai ADC dibuat tetap agar pengaruh k mudah diamati." |
+| 6 | Bukti ciphertext | tcpdump pada 3 jalur | "Isi pesan yang tertangkap berupa teks acak, sehingga tidak dapat dibaca." |
+| 7 | AES-256 | Ganti ukuran kunci lalu jalankan ulang | "Selanjutnya, ukuran kunci kami ubah menjadi 256 bit." |
+| 8 | Performa | Jalankan `komputasi.py`, lalu tampilkan grafik | "Waktu enkripsi kedua ukuran kunci hampir sama pada pesan pendek." |
+| 9 | Penutup | Nama dan NIM anggota | "Terima kasih telah menyaksikan video ini." |
+
+Saat merekam, PC bekerja lebih berat, sehingga angka di adegan 8 bisa berbeda dari laporan. Subtitle akan menyebutkan hal ini.
+
+### 13.3 Alur kerja
+
+1. Tulis `adegan.py`, lalu jalankan `rekam.py --latihan` (tanpa merekam) sampai semua adegan lancar.
+2. Rekam satu kali penuh. Jika satu adegan gagal, rekam ulang dari awal, bukan menyambung hasil yang berbeda.
+3. Bagian menunggu dipercepat 4x dan diberi label "dipercepat 4x".
+4. Waktu subtitle diambil dari catatan kejadian saat merekam, lalu dibakar ke video dengan ffmpeg.
+5. Periksa cuplikan setiap adegan: subtitle sesuai gambar, teks terbaca, dan tidak ada data rahasia.
+
+**Kriteria selesai**
+- [ ] 9 adegan lengkap dalam satu pengambilan
+- [ ] Subtitle sinkron dan bebas salah ketik
+- [ ] Tidak ada password, isi `kunci.json`, atau notifikasi di video
+- [ ] VM kembali ke AES-128
+- [ ] [ANDA] Video sudah ditonton penuh dan disetujui
+
+---
+
+## Fase 14: Unggah dan pengumpulan [ANDA + AGENT]
+
+1. **[ANDA]** Unggah `video/demo-final.mp4` ke YouTube sebagai **Unlisted** atau **Public**, lalu kirim link-nya ke agent.
+2. **[AGENT]** Pastikan link bisa dibuka tanpa login, masukkan ke slide 17, dokumen Word, dan README, lalu ekspor ulang PDF.
+3. **[AGENT]** Susun ZIP:
+
+   ```
+   101012300308_101012300238_Project2.zip
+   ├── source-code/      # isi src/ + README.md (tanpa kunci.json, __pycache__, dan venv)
+   ├── presentasi.pptx
+   └── laporan.pdf       # memuat link YouTube
+   ```
+
+4. **[AGENT]** Ekstrak ZIP ke folder kosong, periksa isinya, lalu push versi akhir ke GitHub.
+5. **[ANDA]** Kumpulkan sebelum **6 Januari** dan simpan bukti pengumpulan.
+
+**Kriteria selesai**
+- [ ] PDF memuat 2 anggota, hasil performa, dan link YouTube yang bisa dibuka
 - [ ] ZIP berhasil diekstrak dan tidak memuat kunci atau password
 - [ ] Dikumpulkan sebelum batas waktu
 - [ ] VM disimpan sampai nilai keluar, karena demo langsung bisa diminta kapan saja
@@ -498,7 +673,7 @@ Unggah sebagai **Public** atau **Unlisted**, lalu uji link di jendela incognito.
 | M03: Td, Tf, notifikasi error, halaman server | 6.1 |
 | Komunikasi dalam ciphertext | 5, 7.2 |
 | Transmission dan computational delay, 5 ukuran pesan, 2 ukuran kunci | 8 |
-| Source code, PDF presentasi, video YouTube | 10 |
+| Source code, PDF presentasi, video YouTube | 12, 13, 14 |
 
 ## Lampiran B: Masalah umum
 

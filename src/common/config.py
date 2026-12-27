@@ -11,8 +11,11 @@ PORT_MQTT = 1883
 PORT_REST = 8080
 URL_SERVER = f"http://{IP_M03}:{PORT_REST}"
 
-NAMA = "Aervan Fahri Adriansyah Wahab"
-NIM = "101012300308"
+ANGGOTA = [
+    {"nama": "Ervan Fahri Adriansyah Wahab", "nim": "101012300308"},
+    {"nama": "Rafhan Mazaya Fathurrahman", "nim": "101012300238"},
+]
+NIM = "101012300308"   # dipakai sebagai alamat topic MQTT
 TOPIC_PERINTAH = f"kkd/{NIM}/perintah"   # M01 ke M02
 TOPIC_BALASAN = f"kkd/{NIM}/balasan"     # M02 ke M01
 TOPIC_UJI = f"kkd/{NIM}/uji"             # untuk mengukur delay
